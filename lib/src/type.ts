@@ -168,6 +168,20 @@ interface CssStyles
   gridRowStart: number;
   gridRowEnd: number;
 
+  columnRuleColor: Css.Color;
+  columnRuleStyle:
+    | "none"
+    | "hidden"
+    | "dotted"
+    | "dashed"
+    | "solid"
+    | "double"
+    | "groove"
+    | "ridge"
+    | "inset"
+    | "outset";
+  columnRuleWidth: Css.LineWidth;
+
   color: Css.Color;
   fontFamily: string | string[];
   fontSize: Css.LengthPercentage;
