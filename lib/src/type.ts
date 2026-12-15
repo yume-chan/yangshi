@@ -27,7 +27,7 @@ export namespace Css {
     | `max(${string})`
     | `clamp(${string}, ${string}, ${string})`;
 
-  export type Unit = "lh" | "px" | "em" | "rem";
+  export type Unit = "lh" | "px" | "em" | "rem" | "ch";
 
   export type ViewportUnit =
     | `${"v" | "sv" | "lv" | "dv"}${"w" | "h"}`
