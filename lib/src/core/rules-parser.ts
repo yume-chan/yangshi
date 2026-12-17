@@ -2,7 +2,7 @@ import { atomic } from "../index.js";
 import type { AtomicCssRules, PropertyRule } from "../type.js";
 import { AnimationParser } from "./animation.js";
 import { NameMinifier } from "./name-minifier.js";
-import { toCssProperty } from "./property-name.js";
+import { toCssProperties } from "./property-name.js";
 
 const classMinifier = /* #__PURE__ */ new NameMinifier();
 const animationNameMinifier = /* #__PURE__ */ new NameMinifier();
@@ -98,7 +98,8 @@ export class RulesParser {
       }
     }
 
-    const property = toCssProperty(key);
+    const properties = toCssProperties(key, value);
+    const property = properties[0]![0];
     const contextProperty = classMinifier.get(this.#contextHash + property);
 
     const clazz = contextProperty + "-" + valueMinifier.get(value as string);
@@ -112,7 +113,10 @@ export class RulesParser {
       selector = this.#context.selector.replace(/&/g, selector);
     }
 
-    let rule = `${selector} { ${property}: ${value} }`;
+    const declarations = properties
+      .map(([property, value]) => `${property}: ${value}`)
+      .join("; ");
+    let rule = `${selector} { ${declarations} }`;
 
     if (this.#context.scope) {
       rule = `${this.#context.scope} { ${rule} }`;
