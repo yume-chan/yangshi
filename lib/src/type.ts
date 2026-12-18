@@ -187,6 +187,7 @@ interface CssStyles
   fontSize: Css.LengthPercentage;
   fontWeight: number;
   fontStyle: "normal" | "italic" | "oblique";
+  fontVariantNumeric: "normal" | "tabular-nums";
   lineHeight: "normal" | number | Css.LengthPercentage;
   textShadow: string;
   textDecoration: string;
@@ -220,6 +221,7 @@ interface CssStyles
     Css.SingleAnimationEasingFunction | Css.SingleAnimationEasingFunction[];
 
   listStyle: string;
+  float: "left" | "right" | "none" | "inline-start" | "inline-end";
   objectFit: string;
   zIndex: number;
   clip: string;

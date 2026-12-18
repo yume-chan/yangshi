@@ -1,3 +1,4 @@
 export interface CssContent {
-  content: "normal" | "none" | `'${string}'` | `"${string}"`;
+  content:
+    "normal" | "none" | `'${string}'` | `"${string}"` | `attr(${string})`;
 }
