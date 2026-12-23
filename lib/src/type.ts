@@ -98,6 +98,16 @@ export namespace Css {
  * https://drafts.csswg.org/css-scroll-snap-1
  */
 interface CssScrollSnap {
+  scrollMarginTop: "auto" | Css.LengthPercentage;
+  scrollMarginBottom: "auto" | Css.LengthPercentage;
+  scrollMarginLeft: "auto" | Css.LengthPercentage;
+  scrollMarginRight: "auto" | Css.LengthPercentage;
+
+  scrollMarginBlockStart: "auto" | Css.LengthPercentage;
+  scrollMarginBlockEnd: "auto" | Css.LengthPercentage;
+  scrollMarginInlineStart: "auto" | Css.LengthPercentage;
+  scrollMarginInlineEnd: "auto" | Css.LengthPercentage;
+
   scrollPaddingTop: "auto" | Css.LengthPercentage;
   scrollPaddingBottom: "auto" | Css.LengthPercentage;
   scrollPaddingLeft: "auto" | Css.LengthPercentage;
